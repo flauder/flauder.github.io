@@ -1,0 +1,19 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Ajouter à mon agenda</title>
+<style>*{box-sizing:border-box;margin:0}body{min-height:100vh;display:grid;place-items:center;padding:24px;background:#efe8da;color:#1b1813;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;text-align:center}main{max-width:460px;width:100%}h1{font:400 clamp(32px,9vw,46px)/1.1 "Instrument Serif",Georgia,serif}h1 span{display:block;color:#80602a}p{margin:14px 0 26px;color:#474034}a.b{display:block;margin-top:10px;padding:16px;border:1px solid #80602a;color:#1b1813;text-decoration:none}a.b:first-child{background:#1b1813;border-color:#1b1813;color:#efe8da;font-weight:600}a.b:hover{background:#80602a;color:#efe8da}</style>
+<main><h1 id="q"></h1><p id="t">30 minutes avec Xavier Flauder, en visio.<br>Votre agenda, c’est lequel&nbsp;?</p><div id="l"></div></main>
+<script>
+(function(){
+var P=new URLSearchParams(location.search),d=P.get('d')||'',v=P.get('v')||'',$=function(i){return document.getElementById(i)};
+if(!/^\d{8}T\d{6}Z$/.test(d)){$('q').textContent='Ce lien est incomplet.';$('t').textContent='Répondez au mail de Xavier, il vous renverra le bon.';return}
+var a=new Date(d.replace(/(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z/,'$1-$2-$3T$4:$5:$6Z')),z=new Date(+a+18e5),u=function(t){return t.toISOString().replace(/[-:]|\.\d+/g,'')},e=encodeURIComponent,
+ visio=/^[a-z-]{5,20}$/.test(v)?'https://meet.google.com/'+v:'',titre='Échange avec Xavier Flauder',txt='30 minutes en visio.'+(visio?'\n'+visio:'');
+var j=a.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),h=a.toLocaleTimeString('fr-FR',{hour:'numeric',minute:'2-digit'}).replace(':',' h ').replace(' h 00',' h');
+$('q').textContent=j[0].toUpperCase()+j.slice(1);var s=document.createElement('span');s.textContent=h;$('q').appendChild(s);
+var ms='/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject='+e(titre)+'&startdt='+e(a.toISOString())+'&enddt='+e(z.toISOString())+'&body='+e(txt)+'&location='+e(visio||'Visio');
+var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Xavier Flauder//Rendez-vous//FR','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+d+'-'+(v||'rdv')+'@flauder.github.io','DTSTAMP:'+u(new Date()),'DTSTART:'+u(a),'DTEND:'+u(z),'SUMMARY:'+titre,'DESCRIPTION:'+txt.replace(/\n/g,'\\n'),'LOCATION:'+(visio||'Visio'),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+titre,'TRIGGER:-PT15M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+var L=[['Google Agenda','https://calendar.google.com/calendar/render?action=TEMPLATE&text='+e(titre)+'&dates='+u(a)+'/'+u(z)+'&details='+e(txt)+'&location='+e(visio||'Visio')],['iPhone, iPad ou Mac',URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'})),1],['Outlook au travail','https://outlook.office.com'+ms],['Outlook personnel','https://outlook.live.com'+ms]];
+/* l'agenda le plus probable sur cet appareil passe en premier */
+var n=navigator.userAgent,f=/iPhone|iPad|Macintosh/.test(n)?1:/Windows/.test(n)?2:0;L.unshift(L.splice(f,1)[0]);
+L.forEach(function(x){var b=document.createElement('a');b.className='b';b.textContent=x[0];b.href=x[1];if(x[2])b.download='rendez-vous-xavier-flauder.ics';$('l').appendChild(b)});
+})();
+</script></html>
