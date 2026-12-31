@@ -1,1 +1,3 @@
-# flauder.github.io
+# Xavier Flauder
+
+Site personnel : https://flauder.github.io/
